@@ -1,0 +1,292 @@
+/* Managed Telegram Web page surface theme (Fluent Acrylic) for WebK & WebA.
+ * Pure surface-only overrides preserving native layout and desktop geometry.
+ * Mounted only when uiSurface === "acrylic" via <style id="tel-page-theme">.
+ */
+
+:root[data-tel-page-surface="acrylic"] {
+  --tel-page-accent: var(--primary-color, var(--color-primary, #a78bfa));
+  --tel-acrylic-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+:root[data-tel-page-surface="acrylic"][data-tel-page-theme="dark"] {
+  --tel-pg-panel: rgba(20, 20, 26, 0.54);
+  --tel-pg-panel-blur: blur(18px) saturate(165%) brightness(1.04);
+  --tel-pg-capsule: rgba(24, 24, 30, 0.64);
+  --tel-pg-elevated: rgba(28, 28, 35, 0.78);
+  --tel-pg-menu: rgba(24, 24, 31, 0.5);
+  --tel-pg-card: rgba(255, 255, 255, 0.045);
+  --tel-pg-input: rgba(255, 255, 255, 0.065);
+  --tel-pg-border: rgba(255, 255, 255, 0.1);
+  --tel-pg-border-elevated: rgba(255, 255, 255, 0.13);
+  --tel-pg-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --tel-pg-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --tel-pg-blur: blur(32px) saturate(180%) brightness(1.04);
+}
+
+:root[data-tel-page-surface="acrylic"][data-tel-page-theme="light"] {
+  --tel-page-accent: var(--primary-color, var(--color-primary, #3390ec));
+  --tel-acrylic-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.024'/%3E%3C/svg%3E");
+  --tel-pg-panel: rgba(248, 250, 254, 0.58);
+  --tel-pg-panel-blur: blur(18px) saturate(170%) brightness(1.03);
+  --tel-pg-capsule: rgba(250, 251, 254, 0.68);
+  --tel-pg-elevated: rgba(253, 254, 255, 0.84);
+  --tel-pg-menu: rgba(253, 254, 255, 0.58);
+  --tel-pg-card: rgba(15, 23, 42, 0.04);
+  --tel-pg-input: rgba(15, 23, 42, 0.055);
+  --tel-pg-border: rgba(15, 23, 42, 0.09);
+  --tel-pg-border-elevated: rgba(15, 23, 42, 0.12);
+  --tel-pg-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --tel-pg-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --tel-pg-blur: blur(32px) saturate(185%) brightness(1.03);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-tel-page-surface="acrylic"] {
+    --tel-acrylic-noise: none;
+    --tel-pg-panel-blur: none;
+    --tel-pg-blur: none;
+  }
+
+  :root[data-tel-page-surface="acrylic"][data-tel-page-theme="dark"] {
+    --tel-pg-panel: rgba(20, 20, 26, 0.94);
+    --tel-pg-capsule: rgba(24, 24, 30, 0.95);
+    --tel-pg-elevated: rgba(28, 28, 35, 0.96);
+    --tel-pg-menu: rgba(28, 28, 35, 0.96);
+  }
+
+  :root[data-tel-page-surface="acrylic"][data-tel-page-theme="light"] {
+    --tel-pg-panel: rgba(248, 250, 254, 0.94);
+    --tel-pg-capsule: rgba(250, 251, 254, 0.96);
+    --tel-pg-elevated: rgba(253, 254, 255, 0.98);
+    --tel-pg-menu: rgba(253, 254, 255, 0.98);
+  }
+}
+
+/* ── Left & Right Sidebars (WebK & WebA: seamless single-layer Acrylic) ── */
+
+:root[data-tel-page-surface="acrylic"] :is(#column-left, #column-right) {
+  --surface-color: transparent;
+  --background-color-true: transparent;
+  --body-background-color: transparent;
+}
+
+:root[data-tel-page-surface="acrylic"] :is(#column-left, #column-right, #LeftColumn, #RightColumn) {
+  background-color: var(--tel-pg-panel) !important;
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-pg-panel-blur);
+  -webkit-backdrop-filter: var(--tel-pg-panel-blur);
+  box-shadow:
+    inset 0 0 0 1px var(--tel-pg-border),
+    var(--tel-pg-highlight),
+    var(--tel-pg-shadow);
+}
+
+:root[data-tel-page-surface="acrylic"]
+  :is(#column-left, #column-right)
+  :is(
+    .sidebar-slider,
+    .sidebar-slider-item,
+    .sidebar-slider-item-content,
+    .sidebar-header,
+    .sidebar-header-content,
+    .sidebar-content,
+    .sidebar-left-section-container,
+    .sidebar-left-section-content,
+    .sidebar-left-section,
+    .profile-content,
+    .profile-avatars-container,
+    .transition,
+    .transition-item,
+    .tabs-container,
+    .tabs-tab,
+    .chatlist-container,
+    .chatlist-parts,
+    .chatlist-top,
+    .chatlist-bottom,
+    .chatlist,
+    .chatlist-chat:not(.active):not(:hover),
+    #folders-container,
+    .folders-container,
+    #folders-tabs,
+    .folders-tabs-scrollable,
+    .folders-scrollable,
+    .menu-horizontal-scrollable,
+    .menu-horizontal-div,
+    .chat-tabs-menu,
+    .search-super,
+    .search-super-container,
+    #search-container,
+    .search-super-content-container,
+    .search-super-tabs,
+    .search-super-tabs-scrollable,
+    .search-super-nav-scrollable,
+    .archived-container,
+    .stories-list-container,
+    .scrollable,
+    .scrollable-y,
+    .scrollable-x,
+    .connection-status-bottom
+  ),
+:root[data-tel-page-surface="acrylic"] #LeftColumn :is(.LeftMainHeader, .chat-list, .TabList),
+:root[data-tel-page-surface="acrylic"]
+  #RightColumn
+  :is(.RightHeader, .Profile, .SharedMedia, .TabList) {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-tel-page-surface="acrylic"]
+  :is(#column-left, #column-right)
+  :is(
+    .sidebar-header,
+    .folders-tabs-scrollable,
+    .menu-horizontal-scrollable,
+    .chatlist-container,
+    .search-super-tabs
+  )::before,
+:root[data-tel-page-surface="acrylic"]
+  :is(#column-left, #column-right)
+  :is(
+    .sidebar-header,
+    .folders-tabs-scrollable,
+    .menu-horizontal-scrollable,
+    .chatlist-container,
+    .search-super-tabs
+  )::after {
+  background: transparent !important;
+}
+
+:root[data-tel-page-surface="acrylic"] #column-left .search-group {
+  background-color: var(--tel-pg-card) !important;
+}
+
+:root[data-tel-page-surface="acrylic"]
+  :is(#column-left .input-search .input-search-input, #LeftColumn .SearchInput) {
+  background-color: var(--tel-pg-input) !important;
+  border-color: var(--tel-pg-border) !important;
+}
+
+/* Telegram hides the chats passing under the folder tabs with a solid gradient, which shows
+   as a white band on Acrylic. The list itself fades out there instead. */
+:root[data-tel-page-surface="acrylic"]
+  :is(#column-left, #column-right)
+  :is(.folders-tabs-gradient, .search-super-tabs-gradient) {
+  background: none !important;
+}
+
+:root[data-tel-page-surface="acrylic"] #column-left .folders-scrollable {
+  mask-image: linear-gradient(
+    transparent calc(var(--chatlist-overlay-height, 0px) - 34px),
+    #000 var(--chatlist-overlay-height, 0px)
+  );
+}
+
+/* An open forum covers the folder tabs with a solid panel. On Acrylic they would show through
+   it, so only the part beside the panel stays. */
+:root[data-tel-page-surface="acrylic"]
+  #column-left:has(.chatlist-chat.is-forum-open)
+  .folders-tabs-scrollable {
+  clip-path: inset(0 calc(100% - 84px) 0 0);
+}
+
+/* ── Top Chat Header & Pinned Bars (WebK & WebA) ───────────────────────── */
+
+:root[data-tel-page-surface="acrylic"]
+  :is(
+    #column-center .sidebar-header.topbar,
+    #column-center .pinned-message,
+    #column-center .pinned-audio,
+    #MiddleColumn .MiddleHeader,
+    #MiddleColumn .HeaderPinnedMessage,
+    #MiddleColumn .AudioPlayer
+  ) {
+  background-color: var(--tel-pg-capsule) !important;
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-pg-blur);
+  -webkit-backdrop-filter: var(--tel-pg-blur);
+  box-shadow:
+    inset 0 0 0 1px var(--tel-pg-border),
+    var(--tel-pg-highlight);
+}
+
+/* ── Bottom Chat Composer Box (WebK active input wrapper + WebA) ───────── */
+
+:root[data-tel-page-surface="acrylic"] #column-center .chat-input {
+  --surface-color: var(--tel-pg-capsule);
+}
+
+:root[data-tel-page-surface="acrylic"]
+  #column-center
+  .chat-input
+  .rows-wrapper.chat-input-wrapper:has(.input-message-input),
+:root[data-tel-page-surface="acrylic"] #MiddleColumn #message-compose {
+  background-color: var(--tel-pg-capsule) !important;
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-pg-blur);
+  -webkit-backdrop-filter: var(--tel-pg-blur);
+  box-shadow:
+    inset 0 0 0 1px var(--tel-pg-border),
+    var(--tel-pg-highlight);
+}
+
+:root[data-tel-page-surface="acrylic"]
+  #column-center
+  .chat-input
+  .rows-wrapper.chat-input-wrapper:has(.input-message-input)
+  :is(.rows-wrapper-padding, .new-message-wrapper) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* ── Popups, Context Menus & Modals (WebK & WebA) ──────────────────────── */
+
+:root[data-tel-page-surface="acrylic"]
+  :is(
+    .btn-menu,
+    .btn-menu-reactions-container,
+    .popup-container,
+    .emoji-dropdown,
+    .autocomplete-peer-helper.is-visible:not(.hide),
+    .Menu .bubble,
+    .SymbolMenu .bubble,
+    .Modal .modal-dialog
+  ) {
+  background-color: var(--tel-pg-elevated) !important;
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-pg-blur);
+  -webkit-backdrop-filter: var(--tel-pg-blur);
+  box-shadow:
+    inset 0 0 0 1px var(--tel-pg-border-elevated),
+    var(--tel-pg-highlight),
+    var(--tel-pg-shadow);
+}
+
+/* Menus are small and short-lived, so they can show more of the chat behind them. Web K puts
+   the message menu's items and reactions into separate boxes: only those boxes are painted. */
+:root[data-tel-page-surface="acrylic"] body .btn-menu.btn-menu,
+:root[data-tel-page-surface="acrylic"] body .btn-menu.btn-menu .btn-menu-items,
+:root[data-tel-page-surface="acrylic"] body .btn-menu.btn-menu .btn-menu-reactions-container,
+:root[data-tel-page-surface="acrylic"] body .btn-menu.btn-menu .btn-menu-reactions-bubble,
+:root[data-tel-page-surface="acrylic"] body .Menu.Menu .bubble {
+  background-color: var(--tel-pg-menu) !important;
+}
+
+:root[data-tel-page-surface="acrylic"] body .btn-menu.has-items-wrapper .btn-menu-items {
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-pg-blur);
+  -webkit-backdrop-filter: var(--tel-pg-blur);
+  box-shadow:
+    inset 0 0 0 1px var(--tel-pg-border-elevated),
+    var(--tel-pg-highlight),
+    var(--tel-pg-shadow);
+}
+
+:root[data-tel-page-surface="acrylic"] body .btn-menu.btn-menu.has-items-wrapper {
+  background: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}

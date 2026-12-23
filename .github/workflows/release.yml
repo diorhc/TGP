@@ -24,12 +24,20 @@ jobs:
         with:
           node-version-file: ".nvmrc"
           cache: "npm"
-      - run: npm ci || npm install
+      - run: npm ci
       - name: Check version sync
         env:
           TAG_VERSION: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
         run: npm run check:version
+      - run: npm run format:check
       - run: npm run validate
+      - run: npm audit --audit-level=high
+      - run: npx playwright-core install chromium --only-shell
+      - run: npm run test:browser
+      - run: npx playwright-core install firefox
+      - run: npm run test:firefox
+      - run: npm run verify:reproducible
+      - run: npm run checksum
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -37,4 +45,5 @@ jobs:
           target_commitish: ${{ github.sha }}
           files: |
             telegram.user.js
+            telegram.user.js.sha256
           generate_release_notes: true

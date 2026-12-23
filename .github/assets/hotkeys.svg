@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 372" width="880" height="372" role="img" aria-label="Telegram + hotkeys">
+<style>.card{fill:#f3f6fa;stroke:#d8e0e9}.side{fill:#c3ceda}.cap{fill:#fff;stroke:#cfd8e3}.k{fill:#17212b;font-weight:600}.t{fill:#3f4c5a}.h{fill:#1f7fd6;font-weight:700}.p{fill:#8593a3}.l{stroke:#e2e8ef}text{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px}.h{font-size:18px}@media(prefers-color-scheme:dark){.card{fill:#17212b;stroke:#26343f}.side{fill:#0c131a}.cap{fill:#2b3a48;stroke:#3a4c5d}.k{fill:#f2f6fa}.t{fill:#c3ced9}.h{fill:#5eb0f5}.p{fill:#7d8c9b}.l{stroke:#22303c}}</style>
+<rect class="card" x="1" y="1" width="432" height="370" rx="22"/><text class="h" x="27" y="40">Player</text>
+<rect class="side" x="27" y="69" width="74" height="33" rx="9"/><rect class="cap" x="27" y="66" width="74" height="32" rx="9"/><text class="k" x="64.0" y="88" text-anchor="middle">Space</text>
+<text class="t" x="191" y="89">Play / pause</text>
+<path class="l" d="M27 109H407"/>
+<rect class="side" x="27" y="119" width="38" height="33" rx="9"/><rect class="cap" x="27" y="116" width="38" height="32" rx="9"/><text class="k" x="46.0" y="138" text-anchor="middle">←</text>
+<rect class="side" x="71" y="119" width="38" height="33" rx="9"/><rect class="cap" x="71" y="116" width="38" height="32" rx="9"/><text class="k" x="90.0" y="138" text-anchor="middle">→</text>
+<text class="t" x="191" y="139">Seek 5–30 s</text>
+<path class="l" d="M27 159H407"/>
+<rect class="side" x="27" y="169" width="38" height="33" rx="9"/><rect class="cap" x="27" y="166" width="38" height="32" rx="9"/><text class="k" x="46.0" y="188" text-anchor="middle">↑</text>
+<rect class="side" x="71" y="169" width="38" height="33" rx="9"/><rect class="cap" x="71" y="166" width="38" height="32" rx="9"/><text class="k" x="90.0" y="188" text-anchor="middle">↓</text>
+<text class="t" x="191" y="189">Volume</text>
+<path class="l" d="M27 209H407"/>
+<rect class="side" x="27" y="219" width="38" height="33" rx="9"/><rect class="cap" x="27" y="216" width="38" height="32" rx="9"/><text class="k" x="46.0" y="238" text-anchor="middle">M</text>
+<text class="t" x="191" y="239">Mute</text>
+<path class="l" d="M27 259H407"/>
+<rect class="side" x="27" y="269" width="38" height="33" rx="9"/><rect class="cap" x="27" y="266" width="38" height="32" rx="9"/><text class="k" x="46.0" y="288" text-anchor="middle">P</text>
+<text class="t" x="191" y="289">Picture-in-picture</text>
+<path class="l" d="M27 309H407"/>
+<rect class="side" x="27" y="319" width="64" height="33" rx="9"/><rect class="cap" x="27" y="316" width="64" height="32" rx="9"/><text class="k" x="59.0" y="338" text-anchor="middle">Home</text>
+<text class="t" x="191" y="339">Start of the video</text>
+<rect class="card" x="447" y="1" width="432" height="370" rx="22"/><text class="h" x="473" y="40">Panel and files</text>
+<rect class="side" x="473" y="69" width="54" height="33" rx="9"/><rect class="cap" x="473" y="66" width="54" height="32" rx="9"/><text class="k" x="500.0" y="88" text-anchor="middle">Alt</text>
+<text class="p" x="540" y="89" text-anchor="middle">+</text>
+<rect class="side" x="553" y="69" width="38" height="33" rx="9"/><rect class="cap" x="553" y="66" width="38" height="32" rx="9"/><text class="k" x="572.0" y="88" text-anchor="middle">,</text>
+<text class="t" x="656" y="89">Quick controls</text>
+<path class="l" d="M473 109H853"/>
+<rect class="side" x="473" y="119" width="64" height="33" rx="9"/><rect class="cap" x="473" y="116" width="64" height="32" rx="9"/><text class="k" x="505.0" y="138" text-anchor="middle">Ctrl</text>
+<text class="p" x="550" y="139" text-anchor="middle">+</text>
+<rect class="side" x="563" y="119" width="38" height="33" rx="9"/><rect class="cap" x="563" y="116" width="38" height="32" rx="9"/><text class="k" x="582.0" y="138" text-anchor="middle">,</text>
+<text class="t" x="656" y="139">Settings</text>
+<path class="l" d="M473 159H853"/>
+<rect class="side" x="473" y="169" width="38" height="33" rx="9"/><rect class="cap" x="473" y="166" width="38" height="32" rx="9"/><text class="k" x="492.0" y="188" text-anchor="middle">?</text>
+<text class="t" x="656" y="189">Settings</text>
+<path class="l" d="M473 209H853"/>
+<rect class="side" x="473" y="219" width="64" height="33" rx="9"/><rect class="cap" x="473" y="216" width="64" height="32" rx="9"/><text class="k" x="505.0" y="238" text-anchor="middle">Ctrl</text>
+<text class="p" x="550" y="239" text-anchor="middle">+</text>
+<rect class="side" x="563" y="219" width="38" height="33" rx="9"/><rect class="cap" x="563" y="216" width="38" height="32" rx="9"/><text class="k" x="582.0" y="238" text-anchor="middle">C</text>
+<text class="t" x="656" y="239">Copy the open photo</text>
+<path class="l" d="M473 259H853"/>
+<rect class="side" x="473" y="269" width="70" height="33" rx="9"/><rect class="cap" x="473" y="266" width="70" height="32" rx="9"/><text class="k" x="508.0" y="288" text-anchor="middle">Shift</text>
+<text class="p" x="556" y="289" text-anchor="middle">+</text>
+<rect class="side" x="569" y="269" width="70" height="33" rx="9"/><rect class="cap" x="569" y="266" width="70" height="32" rx="9"/><text class="k" x="604.0" y="288" text-anchor="middle">Click</text>
+<text class="t" x="656" y="289">Select a range</text>
+<path class="l" d="M473 309H853"/>
+<rect class="side" x="473" y="319" width="50" height="33" rx="9"/><rect class="cap" x="473" y="316" width="50" height="32" rx="9"/><text class="k" x="498.0" y="338" text-anchor="middle">Alt</text>
+<text class="p" x="536" y="339" text-anchor="middle">+</text>
+<rect class="side" x="549" y="319" width="70" height="33" rx="9"/><rect class="cap" x="549" y="316" width="70" height="32" rx="9"/><text class="k" x="584.0" y="338" text-anchor="middle">Click</text>
+<text class="t" x="656" y="339">Message details</text>
+</svg>

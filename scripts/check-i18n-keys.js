@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC_DIR = path.join(ROOT, "src");
@@ -32,8 +32,7 @@ function collectUsedI18nKeys(files) {
 
   files.forEach((filePath) => {
     const source = fs.readFileSync(filePath, "utf8");
-    let match;
-    while ((match = KEY_REGEX.exec(source))) {
+    for (const match of source.matchAll(KEY_REGEX)) {
       const key = String(match[1] || "").trim();
       if (!key) continue;
       if (!keyToFiles.has(key)) keyToFiles.set(key, new Set());

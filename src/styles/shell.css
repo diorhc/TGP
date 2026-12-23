@@ -1,0 +1,1285 @@
+#tel-convex-bezel {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10003;
+  overflow: hidden;
+}
+
+#tel-convex-bezel::after {
+  content: "";
+  position: absolute;
+  inset: var(--tel-bezel);
+  border-radius: 16px;
+  /* No inner outline: it would show through the panels that grow out of the edge. */
+  box-shadow: 0 0 0 64px var(--tel-bezel-bg);
+  transition: box-shadow 260ms var(--tel-ease);
+}
+
+.tel-wing-top,
+.tel-wing-bottom {
+  position: absolute;
+  right: var(--tel-bezel);
+  width: var(--tel-fillet);
+  height: var(--tel-fillet);
+  color: var(--tel-shell-bg);
+  pointer-events: none;
+  transition: color 240ms ease;
+}
+
+.tel-wing-top {
+  top: calc(-1 * var(--tel-fillet) + var(--tel-wing-overlap));
+}
+
+.tel-wing-bottom {
+  bottom: calc(-1 * var(--tel-fillet) + var(--tel-wing-overlap));
+  transform: scaleY(-1);
+}
+
+[dir="rtl"] .tel-wing-top {
+  right: auto;
+  left: var(--tel-bezel);
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .tel-wing-bottom {
+  right: auto;
+  left: var(--tel-bezel);
+  transform: scale(-1, -1);
+}
+
+.tel-notch-wing-left,
+.tel-notch-wing-right {
+  position: absolute;
+  width: var(--tel-notch-fillet);
+  height: var(--tel-notch-fillet);
+  color: var(--tel-shell-bg);
+  pointer-events: none;
+  transition: color 240ms ease;
+}
+
+.tel-notch-wing-left {
+  top: var(--tel-bezel);
+  left: calc(-1 * var(--tel-notch-fillet) + var(--tel-wing-overlap));
+  transform: scaleY(-1);
+}
+
+.tel-notch-wing-right {
+  right: var(--tel-bezel);
+  bottom: calc(-1 * var(--tel-notch-fillet) + var(--tel-wing-overlap));
+  transform: scaleY(-1);
+}
+
+[dir="rtl"] .tel-notch-wing-left {
+  left: auto;
+  right: calc(-1 * var(--tel-notch-fillet) + var(--tel-wing-overlap));
+  transform: scale(-1, -1);
+}
+
+[dir="rtl"] .tel-notch-wing-right {
+  right: auto;
+  left: var(--tel-bezel);
+  transform: scale(-1, -1);
+}
+
+.tel-selected-wing-top,
+.tel-selected-wing-left {
+  position: absolute;
+  width: var(--tel-notch-fillet);
+  height: var(--tel-notch-fillet);
+  color: var(--tel-shell-bg);
+  pointer-events: none;
+  transition: color 240ms ease;
+}
+
+.tel-selected-wing-top {
+  top: calc(-1 * var(--tel-notch-fillet) + var(--tel-wing-overlap));
+  right: var(--tel-bezel);
+}
+
+.tel-selected-wing-left {
+  bottom: var(--tel-bezel);
+  left: calc(-1 * var(--tel-notch-fillet) + var(--tel-wing-overlap));
+}
+
+[dir="rtl"] .tel-selected-wing-top {
+  right: auto;
+  left: var(--tel-bezel);
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .tel-selected-wing-left {
+  left: auto;
+  right: calc(-1 * var(--tel-notch-fillet) + var(--tel-wing-overlap));
+  transform: scaleX(-1);
+}
+
+[data-tel-style="island"] .tel-wing-top,
+[data-tel-style="island"] .tel-wing-bottom,
+[data-tel-style="island"] .tel-notch-wing-left,
+[data-tel-style="island"] .tel-notch-wing-right,
+[data-tel-style="island"] .tel-selected-wing-top,
+[data-tel-style="island"] .tel-selected-wing-left {
+  display: none;
+}
+
+#tel-settings-launcher {
+  position: fixed;
+  inset-inline-end: var(--tel-bezel);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  user-select: none;
+}
+
+#tel-settings-launcher .tel-edge-spine {
+  width: 4px;
+  height: 46px;
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+  background: var(--tel-accent);
+  opacity: 0.52;
+  transition:
+    width 220ms var(--tel-spring),
+    opacity 200ms ease,
+    height 220ms var(--tel-spring);
+}
+
+#tel-settings-launcher[data-tel-style="island"] {
+  inset-inline-end: 10px;
+  width: 16px;
+  justify-content: center;
+}
+
+#tel-settings-launcher[data-tel-style="island"] .tel-edge-spine {
+  width: 5px;
+  height: 44px;
+  border-radius: 999px;
+  opacity: 0.72;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+#tel-settings-launcher.is-onboarding-pulse .tel-edge-spine {
+  opacity: 0.92;
+  animation: tel-spine-pulse 1.8s ease-in-out 3;
+}
+
+@keyframes tel-spine-pulse {
+  0%,
+  100% {
+    width: 4px;
+    opacity: 0.55;
+  }
+
+  50% {
+    width: 8px;
+    opacity: 1;
+  }
+}
+
+#tel-settings-launcher:hover .tel-edge-spine,
+#tel-settings-launcher:focus-visible .tel-edge-spine {
+  width: 6px;
+  height: 56px;
+  opacity: 0.95;
+}
+
+#tel-settings-launcher:focus-visible {
+  outline: 2px solid var(--tel-accent);
+  outline-offset: -2px;
+}
+
+#tel-settings-launcher.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#tel-edge-quick-drawer {
+  position: fixed;
+  inset-inline-end: 0;
+  top: 50%;
+  z-index: 10001;
+  filter: var(--tel-shadow);
+  transform: translate3d(calc(100% + var(--tel-fillet) + 12px), -50%, 0);
+  transition: transform 380ms var(--tel-spring);
+  pointer-events: none;
+}
+
+[dir="rtl"] #tel-edge-quick-drawer {
+  transform: translate3d(calc(-100% - var(--tel-fillet) - 12px), -50%, 0);
+}
+
+#tel-edge-quick-drawer[data-open="true"] {
+  transform: translate3d(0, -50%, 0);
+  pointer-events: auto;
+}
+
+.tel-quick-body {
+  position: relative;
+  background: var(--tel-shell-bg);
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-shell-blur);
+  -webkit-backdrop-filter: var(--tel-shell-blur);
+  box-shadow: var(--tel-surface-shadow);
+  color: var(--tel-text);
+  border-start-start-radius: var(--tel-radius);
+  border-end-start-radius: var(--tel-radius);
+  padding: 14px;
+  padding-inline-end: calc(14px + var(--tel-bezel));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#tel-edge-quick-drawer[data-tel-style="island"] {
+  inset-inline-end: 14px;
+}
+
+#tel-edge-quick-drawer[data-tel-style="island"] .tel-quick-body {
+  border-radius: 22px;
+  border: 1px solid var(--tel-border-strong);
+  padding: 14px;
+  min-width: 222px;
+}
+
+.tel-quick-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tel-muted);
+}
+
+.tel-quick-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tel-accent);
+  flex-shrink: 0;
+}
+
+.tel-quick-convex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-tel-style="island"] .tel-quick-convex {
+  display: none;
+}
+
+.tel-quick-island {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+[data-tel-style="island"] .tel-quick-island {
+  display: flex;
+}
+
+.tel-vpill {
+  position: relative;
+  width: 38px;
+  height: 112px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--tel-pill-track);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 220ms var(--tel-spring);
+}
+
+.tel-vpill:hover {
+  transform: scale(1.03);
+}
+
+.tel-vpill:active {
+  transform: scale(0.96);
+}
+
+.tel-vpill-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--tel-surface-high);
+  color: var(--tel-muted);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 9px;
+  transition:
+    height 360ms var(--tel-spring),
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.tel-vpill[aria-checked="true"] .tel-vpill-fill {
+  height: 100%;
+  background: var(--tel-pill-fill);
+  color: var(--tel-pill-on-fill);
+}
+
+.tel-vpill svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.tel-island-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--tel-border);
+  background: var(--tel-surface);
+  color: var(--tel-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+  transition:
+    transform 200ms var(--tel-spring),
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.tel-island-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tel-muted);
+  flex-shrink: 0;
+}
+
+.tel-island-icon svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.tel-island-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tel-island-chip:hover {
+  transform: translateX(-2px);
+  border-color: var(--tel-border-strong);
+}
+
+[dir="rtl"] .tel-island-chip:hover {
+  transform: translateX(2px);
+}
+
+.tel-island-chip[aria-checked="true"] {
+  background: var(--tel-accent-soft);
+  border-color: var(--tel-accent);
+}
+
+.tel-island-chip[aria-checked="true"] .tel-island-icon {
+  color: var(--tel-accent);
+}
+
+.tel-island-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tel-muted);
+  opacity: 0.45;
+  flex-shrink: 0;
+  transition:
+    transform 220ms var(--tel-spring),
+    background-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.tel-island-chip[aria-checked="true"] .tel-island-dot {
+  background: var(--tel-accent);
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+.tel-quick-expand-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: var(--tel-surface-high);
+  color: var(--tel-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition:
+    opacity 150ms ease,
+    transform 180ms var(--tel-spring);
+}
+
+.tel-quick-expand-btn:hover {
+  opacity: 0.9;
+}
+
+#tel-settings-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--tel-backdrop);
+  z-index: 10002;
+  display: none;
+  backdrop-filter: blur(4px);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+#tel-settings-overlay * {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.tel-settings-shell {
+  position: fixed;
+  inset-inline-end: 0;
+  top: round(50%, 1px);
+  transform: translate3d(0, round(-50%, 1px), 0);
+  width: min(410px, 94vw);
+  filter: var(--tel-shadow);
+  color: var(--tel-text);
+  overflow: visible;
+  animation: tel-edge-in 380ms var(--tel-spring);
+  outline: none;
+}
+
+[dir="rtl"] .tel-settings-shell {
+  animation-name: tel-edge-in-rtl;
+}
+
+@keyframes tel-edge-in {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(100% + var(--tel-fillet) + 12px), -50%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes tel-edge-in-rtl {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(-100% - var(--tel-fillet) - 12px), -50%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.tel-settings-main {
+  position: relative;
+  background: var(--tel-shell-bg);
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-shell-blur);
+  -webkit-backdrop-filter: var(--tel-shell-blur);
+  box-shadow: var(--tel-surface-shadow);
+  color: var(--tel-text);
+  border-start-start-radius: var(--tel-radius);
+  border-end-start-radius: var(--tel-radius);
+  padding-inline-end: var(--tel-bezel);
+  display: flex;
+  flex-direction: column;
+  max-height: min(90vh, 760px);
+  max-height: min(90dvh, 760px);
+  overflow: visible;
+}
+
+.tel-settings-content {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-start-start-radius: var(--tel-radius);
+  border-end-start-radius: var(--tel-radius);
+}
+
+[data-tel-style="island"] .tel-settings-shell {
+  inset-inline-end: 14px;
+  width: min(404px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+}
+
+[data-tel-style="island"] .tel-settings-main {
+  border-radius: var(--tel-radius);
+  border: 1px solid var(--tel-border-strong);
+  padding-inline-end: 0;
+}
+
+[data-tel-style="island"] .tel-settings-content {
+  border-radius: calc(var(--tel-radius) - 1px);
+}
+
+.tel-settings-content-row {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+.tel-settings-sidebar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 14px 14px 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--tel-surface);
+  flex-shrink: 0;
+}
+
+.tel-tab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  inset-inline-start: 4px;
+  width: calc((100% - 8px) / 4);
+  border-radius: 999px;
+  background: var(--tel-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 340ms var(--tel-spring);
+  pointer-events: none;
+}
+
+.tel-settings-sidebar-btn {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tel-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 180ms ease;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.tel-settings-sidebar-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tel-settings-sidebar-btn.is-active {
+  color: var(--tel-on-accent);
+}
+
+.tel-settings-sidebar-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.tel-settings-view-host {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px;
+  /* Together with the 6px bar this equals the other side. */
+  padding-inline-end: 8px;
+}
+
+/* The thin bar of Telegram Web, without a track. It does not fade with the pointer:
+   Chromium does not repaint the bar when only :hover of its container changes. */
+:where(.tel-scroll) {
+  scrollbar-gutter: stable;
+}
+
+.tel-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tel-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+
+.tel-scroll::-webkit-scrollbar-corner,
+.tel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tel-scroll::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  border-radius: 6px;
+  background: var(--tel-scroll-thumb);
+}
+
+/* Firefox has no such pseudo-elements; in Chromium these properties would switch them off. */
+@supports not selector(::-webkit-scrollbar) {
+  .tel-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--tel-scroll-thumb) transparent;
+  }
+}
+
+.tel-settings-view {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  animation: tel-pane-in 240ms var(--tel-ease);
+}
+
+@keyframes tel-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tel-settings-list,
+.tel-settings-view-card {
+  border-radius: 18px;
+  border: 1px solid var(--tel-border);
+  background: var(--tel-surface);
+  box-shadow: inset 0 1px 0 var(--tel-highlight);
+  overflow: hidden;
+}
+
+.tel-settings-list {
+  padding: 4px;
+}
+
+.tel-settings-view-card {
+  padding: 12px 14px;
+}
+
+.tel-settings-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 180ms ease;
+}
+
+.tel-settings-row--stacked {
+  display: block;
+  cursor: default;
+}
+
+.tel-settings-select-meta {
+  width: 100%;
+}
+
+.tel-settings-row--toggle:hover {
+  background: var(--tel-surface-hover);
+}
+
+.tel-settings-row + .tel-settings-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 11px;
+  right: 11px;
+  height: 1px;
+  background: var(--tel-border);
+  transition: opacity 150ms ease;
+}
+
+.tel-settings-row--toggle:hover::before,
+.tel-settings-row--toggle:hover + .tel-settings-row::before {
+  opacity: 0;
+}
+
+.tel-settings-row > div:first-child {
+  min-width: 0;
+}
+
+.tel-settings-row-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tel-text);
+}
+
+.tel-settings-row-desc {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--tel-muted);
+  line-height: 1.35;
+}
+
+.tel-settings-row-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tel-settings-check {
+  width: 42px;
+  height: 24px;
+  min-width: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--tel-border-strong);
+  background: var(--tel-pill-track);
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition:
+    background-color 240ms var(--tel-ease),
+    border-color 240ms var(--tel-ease);
+}
+
+.tel-settings-check::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--tel-text);
+  opacity: 0.72;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  transform: translateY(-50%);
+  transition:
+    transform 320ms var(--tel-spring),
+    width 180ms ease,
+    opacity 180ms ease,
+    background-color 200ms ease;
+}
+
+.tel-settings-check.is-on {
+  background: var(--tel-accent);
+  border-color: var(--tel-accent);
+}
+
+.tel-settings-check.is-on::before {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+  background: var(--tel-on-accent);
+  transform: translate(18px, -50%);
+}
+
+[data-tel-style="island"] .tel-settings-sidebar {
+  border-radius: 14px;
+}
+
+[data-tel-style="island"] .tel-tab-indicator {
+  border-radius: 10px;
+}
+
+[data-tel-style="island"] .tel-settings-list,
+[data-tel-style="island"] .tel-settings-view-card {
+  border-radius: 14px;
+  border-color: var(--tel-border-strong);
+}
+
+[data-tel-style="island"] .tel-settings-check {
+  border-radius: 8px;
+}
+
+[data-tel-style="island"] .tel-settings-check::before {
+  border-radius: 5px;
+}
+
+.tel-settings-row--toggle:active .tel-settings-check::before {
+  width: 21px;
+}
+
+.tel-settings-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tel-seg-group {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--tel-seg-track);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.tel-seg-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--tel-accent);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    transform 320ms var(--tel-spring),
+    width 240ms var(--tel-ease),
+    height 240ms var(--tel-ease),
+    opacity 150ms ease;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.tel-seg-group--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  border-radius: 14px;
+}
+
+.tel-seg-group--grid .tel-seg-thumb {
+  border-radius: 10px;
+}
+
+.tel-seg-group.has-thumb .tel-seg-thumb {
+  opacity: 1;
+}
+
+.tel-seg-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--tel-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 180ms var(--tel-spring);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tel-seg-group--grid .tel-seg-btn {
+  border-radius: 10px;
+  padding: 7px 10px;
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.tel-seg-btn.is-active {
+  background: var(--tel-accent);
+  color: var(--tel-on-accent);
+}
+
+.tel-seg-group.has-thumb .tel-seg-btn.is-active {
+  background: transparent;
+  color: var(--tel-on-accent);
+}
+
+.tel-settings-select-wrap {
+  margin-top: 8px;
+}
+
+.tel-settings-select,
+.tel-settings-input,
+.tel-settings-form-input,
+.tel-settings-form-textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--tel-border);
+  background: var(--tel-shell-bg);
+  color: var(--tel-text);
+  padding: 9px 12px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.tel-settings-input {
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.tel-settings-input:focus-visible {
+  outline: 2px solid var(--tel-accent);
+  outline-offset: 1px;
+}
+
+.tel-settings-select-wrap.is-enhanced .tel-settings-select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tel-settings-form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.tel-settings-info-row {
+  cursor: default;
+}
+
+.tel-kbd-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.tel-kbd {
+  background: var(--tel-surface-high);
+  border: 1px solid var(--tel-border-strong);
+  color: var(--tel-text);
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 600;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tel-settings-secondary-btn,
+.tel-settings-link-btn,
+.tel-settings-update-btn,
+.tel-settings-update-icon-btn {
+  border-radius: 999px;
+  border: 1px solid var(--tel-border);
+  background: var(--tel-surface-high);
+  color: var(--tel-text);
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tel-settings-update-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tel-settings-update-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--tel-accent);
+  color: var(--tel-on-accent);
+  border-color: transparent;
+}
+
+.tel-seg-btn:active,
+.tel-settings-secondary-btn:active,
+.tel-settings-update-btn:active,
+.tel-settings-update-icon-btn:active,
+.tel-quick-expand-btn:active {
+  transform: scale(0.97);
+}
+
+.tel-settings-update-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.tel-settings-update-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+@keyframes tel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tel-settings-update-btn.is-checking svg {
+  animation: tel-spin 900ms linear infinite;
+}
+
+.tel-settings-about-view,
+.tel-settings-report-view {
+  display: grid;
+  gap: 10px;
+}
+
+.tel-settings-about-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  direction: ltr;
+  padding: 10px 6px 12px;
+  border-bottom: 1px solid var(--tel-border);
+}
+
+.tel-settings-about-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tel-settings-about-kicker .app-icon {
+  width: auto;
+  height: 44px;
+  display: block;
+  color: var(--tel-text);
+}
+
+.tel-settings-about-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.tel-settings-about-title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.25px var(--tel-text);
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+
+.tel-settings-about-status-surface {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--tel-border);
+  background: var(--tel-shell-bg);
+}
+
+.tel-settings-about-update-panel,
+.tel-settings-about-card,
+.tel-settings-report-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tel-settings-about-update-row,
+.tel-settings-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tel-settings-about-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--tel-border);
+  border: 1px solid var(--tel-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tel-settings-about-links .tel-settings-link-btn {
+  border: 0;
+  border-radius: 0;
+  background: var(--tel-shell-bg);
+  color: var(--tel-text);
+  padding: 8px 6px;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.tel-settings-about-links .tel-settings-link-btn:hover {
+  background: var(--tel-surface-hover);
+}
+
+.tel-settings-about-version-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tel-settings-about-version-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tel-muted);
+  white-space: nowrap;
+}
+
+.tel-settings-about-version-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tel-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tel-settings-about-status {
+  color: var(--tel-success);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  padding: 4px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tel-settings-about-status[data-state="update"] {
+  color: var(--tel-accent);
+  background: var(--tel-accent-soft);
+}
+
+.tel-settings-about-status[data-state="checking"] {
+  color: var(--tel-muted);
+  background: var(--tel-surface-high);
+}
+
+.tel-settings-about-status[data-state="error"] {
+  color: var(--tel-danger);
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.tel-settings-card-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tel-muted);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.tel-settings-about-card .tel-settings-card-title {
+  text-align: center;
+}
+
+.tel-settings-about-footer,
+.tel-settings-helper-text {
+  margin: 0;
+  color: var(--tel-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.tel-settings-report-debug {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  color: var(--tel-muted);
+  padding: 4px 2px;
+}
+
+[data-tel-shell] button:focus-visible,
+[data-tel-shell] [tabindex]:not(.tel-settings-shell):focus-visible {
+  outline: 2px solid var(--tel-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#tel-shell-container, #tel-fs-container)[data-tel-shell],
+  :is(#tel-shell-container, #tel-fs-container)[data-tel-shell] *,
+  :is(#tel-shell-container, #tel-fs-container)[data-tel-shell] *::before,
+  :is(#tel-shell-container, #tel-fs-container)[data-tel-shell] *::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tel-settings-shell {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 92dvh;
+  }
+
+  .tel-settings-view-host {
+    padding: 10px 12px;
+  }
+
+  .tel-settings-row {
+    padding: 11px 12px;
+  }
+
+  .tel-settings-footer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}

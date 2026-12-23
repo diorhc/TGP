@@ -1,57 +1,60 @@
-![Extension Cover](https://i.imgur.com/tKRHMG1.png)
+https://github.com/user-attachments/assets/8e9cafae-8e3a-4c88-a308-565657b1b8e4
 
 <p align="center">
-  <a href="https://greasyfork.org/ru/scripts/537433-telegram">
-    <img alt="downloads" src="https://img.shields.io/badge/downloads-341-blue?style=flat-square" height="25" />
-  </a>&nbsp;&nbsp;
-  <a href="https://greasyfork.org/ru/scripts/537433-telegram">
-    <img alt="version" src="https://img.shields.io/badge/version-2.0-blue?style=flat-square" height="25" />
-  </a>&nbsp;&nbsp;
-  <a href="https://github.com/diorhc/TGP/releases/latest/download/telegram.user.js">
-    <img alt="Release" src="https://img.shields.io/badge/Release-Install-brightgreen?style=flat-square" height="25" />
-  </a>
+  <a href="https://greasyfork.org/scripts/537433-telegram"><img alt="Downloads" src="https://img.shields.io/badge/downloads-1%2C099-3390ec?logo=tampermonkey&logoColor=white&style=for-the-badge&labelColor=17212b" /></a>
+  <a href="https://greasyfork.org/scripts/537433-telegram"><img alt="Version" src="https://img.shields.io/badge/version-3.0.0-3390ec?logo=telegram&logoColor=white&style=for-the-badge&labelColor=17212b" /></a>
+  <a href="https://github.com/diorhc/TGP/releases/latest/download/telegram.user.js"><img alt="Install" src="https://img.shields.io/badge/release-install-2ea44f?logo=github&logoColor=white&style=for-the-badge&labelColor=17212b" /></a>
 </p>
 
-## Telegram + — Convenient Set of Telegram Enhancements
-
-Brief: A userscript that adds various features to Telegram Web, such as Picture-in-Picture mode, keyboard shortcuts for the video player, media downloading, ad blocking, and more.
+Telegram + is a userscript for Telegram Web (K and A). It saves the media of a
+whole chat into a folder or a ZIP, adds download buttons and video hotkeys, and
+hides what you do not want to see. Every feature can be toggled in one settings
+panel.
 
 ## Features
 
-- Enable Picture-in-Picture (PIP) — via hotkey.
-- Videoplayer support keyboard shortcuts for play/pause, volume control, mute/unmute, and more.
-- Download video/audio and story.
-- Block ads (optional, can be downloaded from [Firefox](https://addons.mozilla.org/addon/ublock-origin/), [Edge](https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak), [Opera](https://addons.opera.com/extensions/details/ublock/), [Chrome](https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm))
-- Support for all languages (partial).
+- Media of a whole chat in one grid: photos, videos, voice notes, music and
+  files, with filters by type, date and size.
+- Saving into a folder (Chrome, Edge) with an `index.json`: date, author,
+  caption and SHA-256. If the tab closes, continue later; files that are already
+  there are not downloaded again.
+- ZIP archives with a SHA-256 manifest, written to disk while they download.
+- Download queue with pause, resume, retries, speed and time left.
+- Download buttons in the media viewer, video player, stories and voice notes.
+- Works in chats and channels where saving and forwarding are turned off.
+- File name patterns: `{name}`, `{chat}`, `{date}`, `{time}`, `{index}`.
+- Picture-in-picture, seeking, volume and mute from the keyboard.
+- Message filters by word or regular expression, for all chats or one.
+- Streamer mode that blurs names, avatars and previews.
+- Hiding of ads, stories and reactions.
+- A question before a sticker, GIF or voice message is sent (optional).
+- Message details on Alt + click (optional).
+- Themes: Convex and Island styles, Acrylic surface, Auto/Dark/Light.
+- Interface in 25 languages, settings export and import, update checker.
+
+Nothing leaves your browser: the only outside request is the update check on
+Greasy Fork. View-once photos and videos are never saved.
+
+Voice notes and scanning without scrolling need Web K. Saving into a folder
+needs a Chromium browser; Firefox saves files and ZIP archives.
+
+## Hotkeys
+
+<p align="center">
+  <img src=".github/assets/hotkeys.svg" width="880" alt="Player: Space play or pause, left and right arrows seek 5–30 s, up and down arrows volume, M mute, P picture-in-picture, Home start of the video. Panel and files: Alt + comma quick controls, Ctrl + comma or ? settings, Ctrl + C copy the open photo, Shift + click select a range, Alt + click message details." />
+</p>
 
 ## Installation
 
-1. Install the [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/) extension.
-2. Install the script from [GreasyFork](https://greasyfork.org/ru/scripts/537433-telegram).
+1. Install [Violentmonkey](https://violentmonkey.github.io/) (Recommended) or
+   [Tampermonkey](https://www.tampermonkey.net/).
+2. Install the script from
+   [GreasyFork](https://greasyfork.org/scripts/537433-telegram) or
+   [GitHub Releases](https://github.com/diorhc/TGP/releases/latest/download/telegram.user.js).
 
-## Hotkeys (default)
+Feature suggestions go to
+[discussions](https://github.com/diorhc/TGP/discussions), bugs to
+[issues](https://github.com/diorhc/TGP/issues), or use the Report section in
+the settings panel.
 
-```text
-            Action                                                      Key
-            -----------------------------------------------             -------
-            Show settings                                               Ctrl + ,
-            Enable/disable PIP                                          P
-            Play/pause video                                            Space
-            Mute/unmute video                                           M
-            Volume video                                                Up / Down
-            Seekback forward/backward video                             Arrow Left / Right
-```           
-
-> All keys can be reassigned in script settings.
-
-<div align="center">
-
-  Please add your ideas in [discussions](https://github.com/diorhc/TGP/discussions) (for feature proposals)</a> or [issues](https://github.com/diorhc/TGP/issues) (for bugs), or report them via the script settings - I would appreciate your feedback!
-
-</div>
-
-<div align="center">
-
-Made with ❤️ by [diorhc](https://github.com/diorhc)
-
-</div>
+<p align="center">Made with ❤️ by <a href="https://github.com/diorhc">diorhc</a></p>

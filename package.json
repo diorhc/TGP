@@ -1,54 +1,43 @@
 {
   "name": "telegramplus",
-  "version": "2.0",
-  "description": "Telegram + — video & story downloads, hotkeys, ad-blocking, settings panel.",
+  "version": "3.0.0",
+  "description": "Telegram + for Web A and K — album review, ZIP manifests, media downloads and playback controls.",
   "private": true,
   "main": "telegram.user.js",
   "scripts": {
     "build": "node scripts/build.js",
-    "build:optimized": "npm run build && node scripts/build-esbuild.js --optimized",
-    "build:min": "npm run build && node scripts/build-esbuild.js --min",
     "check:modules": "node scripts/check-modules.js",
-    "check:legacy-files": "node scripts/check-legacy-files.js",
     "check:version": "node scripts/check-version-sync.js",
     "check:version:bundle": "node scripts/check-version-sync.js --include-bundle",
+    "check:deps": "node scripts/check-dependencies.js",
     "check:locales": "node scripts/validate-locales.js",
     "check:i18n": "node scripts/check-i18n-keys.js",
+    "check:telegram": "node scripts/check-telegram-contract.js",
     "check:security": "node scripts/check-security-patterns.js",
     "validate:build": "node scripts/validate-build.js",
-    "test": "jest",
-    "lint": "eslint src scripts test build.js --ext .js",
-    "lint:fix": "eslint src scripts test build.js --ext .js --fix",
-    "format": "prettier --write \"**/*.{js,json,md}\"",
-    "format:check": "prettier --check \"**/*.{js,json,md}\"",
-    "changelog": "node scripts/generate-changelog.js",
-    "validate": "npm run check:modules && npm run check:legacy-files && npm run check:version && npm run check:locales && npm run check:i18n && npm run check:security && npm run lint && npm run test && npm run build && npm run check:version:bundle && npm run validate:build",
-    "prepare": "node scripts/prepare-husky.js"
+    "verify:reproducible": "node scripts/verify-reproducible.js",
+    "badges": "node scripts/update-badges.js",
+    "checksum": "node scripts/write-checksum.js",
+    "test:firefox": "npm run build && node test/browser/download.test.js --firefox",
+    "test:browser": "npm run build && node --test test/browser/download.test.js",
+    "test": "node scripts/build.js && node --test \"test/*.test.js\"",
+    "test:coverage": "node scripts/build.js && node scripts/check-coverage.js",
+    "lint": "biome lint .",
+    "lint:fix": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "validate": "npm run check:modules && npm run check:version && npm run check:deps && npm run check:locales && npm run check:i18n && npm run check:security && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run check:version:bundle && npm run validate:build"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.4.1",
-    "globals": "^17.6.0",
-    "husky": "^9.1.7",
-    "jest": "^30.4.2",
-    "jest-environment-jsdom": "^30.4.1",
-    "lint-staged": "^17.0.7",
-    "prettier": "^3.3.0"
-  },
-  "lint-staged": {
-    "*.js": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,md}": [
-      "prettier --write"
-    ]
-  },
-  "optionalDependencies": {
-    "esbuild": "^0.28.0"
+    "@biomejs/biome": "^2.6.11",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "playwright-core": "1.66.0",
+    "typescript": "^7.0.2"
   },
   "keywords": [
     "telegram",

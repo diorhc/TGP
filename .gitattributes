@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.user.js linguist-language=JavaScript
+*.png binary
+*.jpg binary
+*.mp4 binary

@@ -1,49 +1,27 @@
 #!/usr/bin/env node
 /**
- * scripts/build.js — concatenate src/ modules into telegram.user.js
+ * scripts/build.js — bundle src/index.js ES modules into telegram.user.js via esbuild.
  *
- * Usage: node scripts/build.js (or `npm run build`)
- *
- * Module order is taken from build.order.json if present; otherwise files in
- * src/ are concatenated in lexicographic order.
- *
- * For modules that ship a CommonJS export footer (e.g. src/pure.js) the
- * `module.exports` block is stripped during bundling so the userscript bundle
- * stays free of Node-only constructs.
+ * Non-English locales are deduplicated against `en` at build time so identical
+ * fallback strings are omitted from the runtime dictionary without altering
+ * the full locale files on disk.
  */
 
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
+const esbuild = require("esbuild");
 
 const ROOT = path.resolve(__dirname, "..");
-const SRC_DIR = path.join(ROOT, "src");
+const ENTRY_FILE = path.join(ROOT, "src", "index.js");
 const OUT_FILE = path.join(ROOT, "telegram.user.js");
-const ORDER_FILE = path.join(ROOT, "build.order.json");
 const META_FILE = path.join(ROOT, "userscript.js");
-
-/** Discover input files. */
-function discoverFiles() {
-  if (fs.existsSync(ORDER_FILE)) {
-    const order = JSON.parse(fs.readFileSync(ORDER_FILE, "utf8"));
-    if (!Array.isArray(order.files)) {
-      throw new Error("build.order.json: `files` must be an array");
-    }
-    return order.files.map((rel) => path.join(ROOT, rel));
-  }
-
-  // Fallback: lexicographic order, src/ only (non-recursive).
-  return fs
-    .readdirSync(SRC_DIR)
-    .filter((f) => f.endsWith(".js"))
-    .sort()
-    .map((f) => path.join(SRC_DIR, f));
-}
+const LOCALES_DIR = path.join(ROOT, "locales");
 
 function readUserscriptMetadata() {
   if (!fs.existsSync(META_FILE)) {
     throw new Error("Missing metadata file: userscript.js");
   }
-  const source = fs.readFileSync(META_FILE, "utf8");
+  const source = fs.readFileSync(META_FILE, "utf8").replace(/\r\n/g, "\n");
   const match = source.match(/\/\/ ==UserScript==[\s\S]*?\/\/ ==\/UserScript==/);
   if (!match) {
     throw new Error(
@@ -53,64 +31,93 @@ function readUserscriptMetadata() {
   return match[0];
 }
 
-/** Strip Node-only CJS export footer so the bundle is clean. */
-function stripCjsFooter(source) {
-  return source.replace(
-    /\n\s*\/\/[^\n]*\n\s*if \(typeof module !== "undefined" && module\.exports\)\s*\{[\s\S]*?\}\s*$/,
-    "\n",
+function buildCompactLocales() {
+  const files = fs
+    .readdirSync(LOCALES_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  const rawByCode = new Map(
+    files.map((file) => [
+      path.basename(file, ".json"),
+      JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, file), "utf8")),
+    ]),
   );
-}
+  const enDict = rawByCode.get("en") || {};
+  const compact = {};
 
-function build() {
-  const files = discoverFiles();
-  const metadata = readUserscriptMetadata();
-  if (files.length === 0) {
-    console.error("No source files to build.");
-    process.exit(1);
+  for (const [code, dict] of rawByCode.entries()) {
+    if (code === "en") {
+      compact[code] = dict;
+      continue;
+    }
+    const reduced = {};
+    for (const key of Object.keys(dict).sort()) {
+      if (dict[key] !== enDict[key]) {
+        reduced[key] = dict[key];
+      }
+    }
+    compact[code] = reduced;
   }
 
-  const parts = files.map((full) => {
-    const rel = path.relative(ROOT, full).replace(/\\/g, "/");
-    if (!fs.existsSync(full)) {
-      throw new Error(`Missing source file: ${rel}`);
-    }
-    const raw = fs.readFileSync(full, "utf8");
-    const content = stripCjsFooter(raw);
-    return `// ─── ${rel} ─────────────────────────────────────────────────────\n${content}`;
+  return compact;
+}
+
+function build({ test = false } = {}) {
+  if (!fs.existsSync(ENTRY_FILE)) {
+    throw new Error("Missing entrypoint: src/index.js");
+  }
+
+  const metadata = readUserscriptMetadata();
+  const locales = buildCompactLocales();
+  const version = require("../package.json").version;
+
+  const result = esbuild.buildSync({
+    entryPoints: [ENTRY_FILE],
+    bundle: true,
+    define: { __TEL_TEST_BUILD__: String(test) },
+    write: false,
+    format: "iife",
+    target: "es2020",
+    minify: false,
+    minifySyntax: true,
+    legalComments: "none",
+    charset: "utf8",
+    loader: { ".css": "text" },
   });
 
-  // The userscript bundle is wrapped in an IIFE with a re-entry guard. The
-  // wrapper used to live in src/main.js (open) and src/ui.js (close), which
-  // made those source files syntactically unbalanced when inspected in
-  // isolation by IDEs and linters. Moving it here keeps every src/*.js valid
-  // standalone JavaScript while preserving the exact bundle semantics.
+  const bundledCode = result.outputFiles[0].text.replace(/\r\n/g, "\n").trim();
+
   const bundlePrologue =
-    "var PAGE_WINDOW = (() => {\n" +
-    "  try {\n" +
-    '    if (typeof unsafeWindow !== "undefined" && unsafeWindow) {\n' +
-    "      return unsafeWindow.wrappedJSObject || unsafeWindow;\n" +
-    "    }\n" +
-    "  } catch {}\n" +
-    "  return window;\n" +
-    "})();\n\n" +
     "(() => {\n" +
     '  "use strict";\n\n' +
+    "  const PAGE_WINDOW = (() => {\n" +
+    "    try {\n" +
+    '      if (typeof unsafeWindow !== "undefined" && unsafeWindow) {\n' +
+    "        return unsafeWindow.wrappedJSObject || unsafeWindow;\n" +
+    "      }\n" +
+    "    } catch {}\n" +
+    "    return window;\n" +
+    "  })();\n\n" +
     '  const START_FLAG = "__TELEGRAM_PLUS_STARTED__";\n' +
     "  if (window[START_FLAG]) {\n" +
     '    console.warn("[Tel Download] Script already initialized");\n' +
     "    return;\n" +
     "  }\n" +
-    "  window[START_FLAG] = true;\n";
+    "  window[START_FLAG] = true;\n\n" +
+    `  const SCRIPT_VERSION = ${JSON.stringify(version)};\n` +
+    `  const TELEGRAM_PLUS_LOCALES = ${JSON.stringify(locales)};\n`;
+
   const bundleEpilogue = "\n})();\n";
+  const output = `${metadata}\n\n${bundlePrologue}\n${bundledCode}\n${bundleEpilogue}`;
 
-  const body = parts.join("\n");
-  fs.writeFileSync(
-    OUT_FILE,
-    `${metadata}\n\n${bundlePrologue}\n${body}\n${bundleEpilogue}`,
-    "utf8",
-  );
-  console.log(`Built ${path.relative(ROOT, OUT_FILE)} from ${files.length} modules:`);
-  files.forEach((full) => console.log(`  ${path.relative(ROOT, full).replace(/\\/g, "/")}`));
+  return output;
 }
+module.exports = { build };
 
-build();
+if (require.main === module) {
+  const output = build();
+  fs.writeFileSync(OUT_FILE, output, "utf8");
+  console.log(
+    `Built ${path.relative(ROOT, OUT_FILE)} via esbuild (${Buffer.byteLength(output)} bytes).`,
+  );
+}

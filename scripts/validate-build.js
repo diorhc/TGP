@@ -8,8 +8,8 @@
  *   - is non-empty.
  */
 
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const OUT_FILE = path.resolve(__dirname, "..", "telegram.user.js");
 const PACKAGE_FILE = path.resolve(__dirname, "..", "package.json");
@@ -23,6 +23,10 @@ function main() {
   const pkg = JSON.parse(fs.readFileSync(PACKAGE_FILE, "utf8"));
   const expectedVersion = String(pkg.version || "").trim();
   let errors = 0;
+  if (source.includes("__TEL_TEST_HOOK__") || source.includes("__TEL_TEST_BUILD__")) {
+    console.error("Test-only API found in release");
+    errors += 1;
+  }
 
   if (!/^\/\/ ==UserScript==/.test(source)) {
     console.error("✗ Bundle does not start with // ==UserScript==");
@@ -49,10 +53,18 @@ function main() {
     errors += 1;
   }
   if (source.length < 1000) {
-    console.error(`✗ Bundle suspiciously small: ${source.length} bytes.`);
+    console.error(`✗ Bundle suspiciously small: ${Buffer.byteLength(source)} bytes.`);
     errors += 1;
   }
 
+  if (
+    !source.includes(`const SCRIPT_VERSION = ${JSON.stringify(expectedVersion)};`) ||
+    !source.includes("const TELEGRAM_PLUS_LOCALES = ") ||
+    source.includes("module.exports = {")
+  ) {
+    console.error("Invalid runtime constants or CommonJS export in bundle");
+    errors += 1;
+  }
   // Cheap syntax check.
   try {
     new Function(source);
@@ -62,7 +74,7 @@ function main() {
   }
 
   if (errors === 0) {
-    console.log(`✓ Bundle OK (${source.length} bytes).`);
+    console.log(`✓ Bundle OK (${Buffer.byteLength(source)} bytes).`);
   } else {
     process.exit(1);
   }

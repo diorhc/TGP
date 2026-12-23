@@ -1,0 +1,858 @@
+#tel-notification-container {
+  position: fixed;
+  top: 0;
+  inset-inline-end: 0;
+  z-index: 10004;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  max-width: min(400px, calc(100vw - 32px));
+}
+
+#tel-notification-container[data-tel-style="island"] {
+  top: 14px;
+  inset-inline-end: 14px;
+}
+
+.tel-notch-toast {
+  box-sizing: border-box;
+  position: relative;
+  pointer-events: auto;
+  background: var(--tel-shell-bg);
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-shell-blur);
+  -webkit-backdrop-filter: var(--tel-shell-blur);
+  color: var(--tel-text);
+  padding: 10px 16px;
+  border-radius: 0;
+  border-end-start-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  filter: var(--tel-notch-shadow);
+  box-shadow:
+    inset 0 1px 0 var(--tel-highlight),
+    var(--tel-surface-shadow);
+  animation: tel-notch-in 320ms var(--tel-spring);
+  max-width: 100%;
+}
+
+.tel-notch-toast:first-child {
+  padding-top: calc(10px + var(--tel-bezel));
+  padding-inline-end: calc(16px + var(--tel-bezel));
+}
+
+.tel-notch-toast:not(:first-child) {
+  border-radius: 16px;
+  margin-inline-end: 12px;
+}
+
+.tel-notch-toast:not(:first-child) .tel-notch-wing-left,
+.tel-notch-toast:not(:first-child) .tel-notch-wing-right {
+  display: none;
+}
+
+[data-tel-style="island"] .tel-notch-toast {
+  border-radius: 18px;
+  border: 1px solid var(--tel-border-strong);
+  padding: 10px 16px;
+  margin-inline-end: 0;
+}
+
+.tel-notch-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(-100%);
+  transition:
+    transform 240ms ease,
+    opacity 200ms ease;
+}
+
+.tel-notch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tel-accent);
+  flex-shrink: 0;
+}
+
+.tel-notch-toast[data-tel-notification-type="info"] .tel-notch-dot {
+  background: var(--tel-info);
+}
+
+.tel-notch-toast[data-tel-notification-type="error"] .tel-notch-dot {
+  background: var(--tel-danger);
+}
+
+.tel-notch-toast[data-tel-notification-type="success"] .tel-notch-dot {
+  background: var(--tel-success);
+}
+
+.tel-notch-toast[data-tel-notification-type="warning"] .tel-notch-dot {
+  background: var(--tel-warning);
+}
+
+@keyframes tel-notch-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tel-notch-text {
+  scrollbar-gutter: auto;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  max-height: 30dvh;
+  overflow-y: auto;
+}
+
+.tel-notch-confirm {
+  cursor: default;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: min(320px, calc(100vw - 56px));
+  max-height: calc(100dvh - 32px);
+  padding: 11px 16px 12px;
+}
+
+.tel-notch-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The bar sits in the card's padding, so the content keeps its width. */
+  margin: -3px -10px -3px -3px;
+  padding: 3px 4px 3px 3px;
+}
+
+[dir="rtl"] .tel-notch-scroll {
+  margin: -3px -3px -3px -10px;
+  padding: 3px 3px 3px 4px;
+}
+
+.tel-progress-list > *,
+.tel-notch-scroll > * {
+  flex-shrink: 0;
+}
+
+.tel-notch-confirm-msg {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tel-text);
+  line-height: 1.35;
+}
+
+.tel-notch-confirm-details {
+  margin: 0;
+  padding-inline-start: 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--tel-muted);
+  overflow-wrap: anywhere;
+}
+
+.tel-notch-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.tel-notch-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--tel-surface-high);
+  color: var(--tel-text);
+  transition: opacity 150ms ease;
+}
+
+.tel-notch-btn:hover {
+  opacity: 0.88;
+}
+
+.tel-notch-btn--accept {
+  background: var(--tel-accent);
+  color: var(--tel-on-accent);
+}
+
+.tel-video-control-notification {
+  position: fixed;
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translate3d(calc(100% + var(--tel-fillet) + 12px), -50%, 0);
+  z-index: 2147483647;
+  pointer-events: none;
+  filter: var(--tel-shadow);
+  transition:
+    transform 320ms var(--tel-spring),
+    opacity 220ms ease;
+}
+
+[dir="rtl"] .tel-video-control-notification {
+  transform: translate3d(calc(-100% - var(--tel-fillet) - 12px), -50%, 0);
+}
+
+.tel-video-control-notification.is-visible {
+  transform: translate3d(0, -50%, 0);
+}
+
+.tel-osd-body {
+  position: relative;
+  background: var(--tel-shell-bg);
+  color: var(--tel-text);
+  border-start-start-radius: var(--tel-radius);
+  border-end-start-radius: var(--tel-radius);
+  padding: 14px 12px;
+  padding-inline-end: calc(12px + var(--tel-bezel));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 60px;
+}
+
+[data-tel-style="island"].tel-video-control-notification.is-visible {
+  transform: translate3d(-14px, -50%, 0);
+}
+
+[dir="rtl"][data-tel-style="island"].tel-video-control-notification.is-visible {
+  transform: translate3d(14px, -50%, 0);
+}
+
+[data-tel-style="island"] .tel-osd-body {
+  border-radius: 20px;
+  border: 1px solid var(--tel-border-strong);
+  padding-inline-end: 12px;
+}
+
+.tel-osd-track {
+  position: relative;
+  width: 34px;
+  height: 116px;
+  border-radius: 999px;
+  background: var(--tel-pill-track);
+  overflow: hidden;
+}
+
+.tel-osd-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 34px;
+  border-radius: 999px;
+  background: var(--tel-pill-fill);
+  color: var(--tel-pill-on-fill);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  transition: height 220ms var(--tel-spring);
+}
+
+.tel-osd-fill svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.tel-osd-label {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#tel-download-selected {
+  position: fixed;
+  inset-inline-end: 0;
+  bottom: 0;
+  max-width: calc(100vw - 16px);
+  border: 0;
+  background: var(--tel-shell-bg);
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-shell-blur);
+  -webkit-backdrop-filter: var(--tel-shell-blur);
+  box-shadow: var(--tel-surface-shadow);
+  padding: 8px calc(10px + var(--tel-bezel)) calc(8px + var(--tel-bezel)) 10px;
+  border-start-start-radius: 20px;
+  cursor: pointer;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  overflow: visible;
+  filter: var(--tel-shadow);
+  transition: opacity 180ms ease;
+}
+
+.tel-selected-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--tel-accent);
+  color: var(--tel-on-accent);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font:
+    600 13px / 1.2 system-ui,
+    sans-serif;
+  transition:
+    transform 220ms var(--tel-spring),
+    opacity 180ms ease;
+}
+
+#tel-download-selected:hover .tel-selected-pill {
+  transform: scale(1.03);
+}
+
+#tel-download-selected[data-tel-style="island"] {
+  inset-inline-end: 14px;
+  bottom: 18px;
+  background: transparent;
+  padding: 0;
+  border-radius: 999px;
+  filter: none;
+  max-width: calc(100vw - 28px);
+}
+
+#tel-download-selected[data-tel-style="island"] .tel-selected-pill {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+#tel-downloader-progress-bar-container {
+  position: fixed;
+  inset-inline-end: 0;
+  bottom: 76px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 16px);
+  filter: var(--tel-shadow);
+}
+
+#tel-downloader-progress-bar-container[data-tel-style="island"] {
+  inset-inline-end: 14px;
+  bottom: 72px;
+}
+
+.tel-progress-capsule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--tel-shell-bg);
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-shell-blur);
+  -webkit-backdrop-filter: var(--tel-shell-blur);
+  box-shadow: var(--tel-surface-shadow);
+  color: var(--tel-text);
+  padding: 8px 14px;
+  padding-inline-end: calc(14px + var(--tel-bezel));
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+  cursor: pointer;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+[data-tel-style="island"] .tel-progress-capsule {
+  border-radius: 999px;
+  border: 1px solid var(--tel-border-strong);
+  padding-inline-end: 14px;
+}
+
+.tel-progress-capsule-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tel-accent);
+  flex-shrink: 0;
+}
+
+.tel-progress-dock {
+  position: relative;
+  box-sizing: border-box;
+  background: var(--tel-shell-bg);
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-shell-blur);
+  -webkit-backdrop-filter: var(--tel-shell-blur);
+  box-shadow: var(--tel-surface-shadow);
+  color: var(--tel-text);
+  border-start-start-radius: var(--tel-radius);
+  border-end-start-radius: var(--tel-radius);
+  padding: 12px 14px;
+  padding-inline-end: calc(14px + var(--tel-bezel));
+  width: min(21rem, calc(100vw - 20px));
+  max-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-tel-style="island"] .tel-progress-dock {
+  border-radius: 20px;
+  border: 1px solid var(--tel-border-strong);
+  padding-inline-end: 14px;
+}
+
+.tel-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tel-progress-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tel-progress-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tel-progress-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tel-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tel-progress-icon-btn {
+  border: 0;
+  background: transparent;
+  color: var(--tel-text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.tel-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline-end: -10px;
+  padding-inline-end: 4px;
+}
+
+.tel-progress-card,
+.tel-progress-batch {
+  background: var(--tel-surface);
+  color: var(--tel-text);
+  border: 1px solid var(--tel-border);
+  box-shadow: inset 0 1px 0 var(--tel-highlight);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tel-progress-batch-head {
+  flex-wrap: wrap;
+}
+
+.tel-progress-card-top,
+.tel-progress-batch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tel-progress-card .filename,
+.tel-batch-title {
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.tel-progress-cancel {
+  border: 0;
+  background: transparent;
+  color: var(--tel-muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.tel-progress-pause {
+  border: 1px solid var(--tel-border);
+  background: transparent;
+  color: var(--tel-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.tel-progress-pause:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tel-progress-pause:focus-visible {
+  outline: 2px solid var(--tel-accent);
+  outline-offset: 1px;
+}
+
+.tel-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--tel-pill-track);
+}
+
+.tel-progress-label {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: var(--tel-text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tel-progress-fill {
+  position: absolute;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--tel-accent);
+  transition:
+    width 160ms ease,
+    background-color 200ms ease;
+}
+
+.tel-progress-card[data-state="queued"] .tel-progress-fill {
+  width: 100%;
+  background: var(--tel-surface-high);
+}
+
+.tel-progress-card[data-state="retrying"] .tel-progress-fill {
+  width: 100%;
+  background: var(--tel-warning);
+}
+
+.tel-progress-card[data-state="completed"] .tel-progress-fill,
+.tel-progress-batch[data-outcome="success"] .tel-progress-fill {
+  background: var(--tel-success);
+}
+
+.tel-progress-batch[data-outcome="failed"] .tel-progress-fill {
+  background: var(--tel-danger);
+}
+
+.tel-progress-batch[data-outcome="cancelled"] .tel-progress-fill {
+  background: var(--tel-warning);
+}
+
+.tel-progress-card[data-state="aborted"] .tel-progress-fill,
+.tel-progress-card[data-state="failed"] .tel-progress-fill {
+  width: 100%;
+  background: var(--tel-danger);
+}
+
+.tel-progress-card .task-message,
+.tel-batch-status,
+.tel-batch-delivery {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--tel-muted);
+  min-height: 16px;
+}
+
+.tel-batch-btn {
+  border: 0;
+  background: transparent;
+  color: var(--tel-accent);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 4px;
+}
+
+.tel-batch-btn--danger {
+  color: var(--tel-danger);
+}
+
+.tel-retry-inline {
+  border: 0;
+  background: transparent;
+  color: var(--tel-accent);
+  cursor: pointer;
+  padding: 0;
+  margin-inline-start: 6px;
+  font-weight: 600;
+}
+
+@media (width <= 480px) {
+  .tel-notch-btn,
+  .tel-batch-btn,
+  .tel-progress-cancel,
+  .tel-progress-pause,
+  .tel-progress-icon-btn {
+    min-inline-size: 32px;
+    min-block-size: 32px;
+  }
+
+  .tel-progress-batch-head .tel-batch-title {
+    flex-basis: 100%;
+  }
+
+  .tel-notch-confirm-actions .tel-notch-btn {
+    flex: 1 1 auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+.tel-batch-review {
+  border-block: 1px solid var(--tel-border);
+  padding: 8px 0;
+  min-width: 0;
+}
+.tel-batch-review summary {
+  cursor: pointer;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.tel-review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block-start: 8px;
+}
+.tel-review-chip {
+  border: 1px solid var(--tel-border);
+  background: transparent;
+  color: var(--tel-muted);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.tel-review-chip[aria-pressed="true"] {
+  border-color: var(--tel-accent);
+  color: var(--tel-accent);
+  background: var(--tel-accent-soft);
+}
+.tel-review-chip:focus-visible {
+  outline: 2px solid var(--tel-accent);
+  outline-offset: 1px;
+}
+.tel-review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+  margin-block-start: 8px;
+  max-height: min(38dvh, 260px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block-end: 2px;
+}
+.tel-review-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+  padding: 2px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.tel-review-tile[hidden] {
+  display: none;
+}
+.tel-review-tile:hover,
+.tel-review-tile:focus-within {
+  background: var(--tel-surface-high);
+}
+.tel-review-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 6px;
+  /* No overflow clipping here: Chromium hit-tests a clipped image inside the
+     scrolling list past the list's edge, so the last row swallowed clicks meant
+     for the ZIP option below it. The image rounds its own corners instead. */
+  background: var(--tel-surface);
+  color: var(--tel-muted);
+}
+.tel-review-thumb img {
+  display: block;
+  border-radius: inherit;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.tel-review-glyph {
+  font-size: 16px;
+  line-height: 1;
+}
+.tel-review-tile input[type="checkbox"] {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  margin: 0;
+}
+.tel-review-caption {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.tel-review-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tel-review-empty {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--tel-muted);
+}
+.tel-zip-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.tel-notch-confirm input[type="checkbox"] {
+  accent-color: var(--tel-accent);
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.tel-notch-btn:disabled,
+.tel-zip-option:has(:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+.tel-prepare {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: fixed;
+  z-index: 10006;
+  inset-inline-end: 14px;
+  top: 14px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  max-width: calc(100vw - 28px);
+  background: var(--tel-shell-bg);
+  background-image: var(--tel-acrylic-noise);
+  backdrop-filter: var(--tel-shell-blur);
+  -webkit-backdrop-filter: var(--tel-shell-blur);
+  box-shadow: var(--tel-surface-shadow);
+  color: var(--tel-text);
+  pointer-events: auto;
+  filter: var(--tel-notch-shadow);
+}
+
+.tel-notch-confirm select {
+  margin-inline-start: auto;
+  max-inline-size: 60%;
+  padding: 4px 8px;
+  border: 1px solid var(--tel-border);
+  border-radius: 8px;
+  background: var(--tel-surface);
+  color: var(--tel-text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.tel-manager-form {
+  display: grid;
+  gap: 8px;
+  margin-block: 6px 10px;
+}
+.tel-manager-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.tel-manager-row .tel-select {
+  max-width: 60%;
+  min-height: 28px;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  border: 1px solid var(--tel-border);
+  border-radius: 9px;
+  background: var(--tel-shell-bg);
+  color: var(--tel-text);
+  font: inherit;
+}
+.tel-manager-row .tel-select:focus-visible {
+  outline: 2px solid var(--tel-accent);
+  outline-offset: 1px;
+}
+.tel-settings-row-desc:empty {
+  display: none;
+}
+textarea.tel-settings-input {
+  resize: vertical;
+}

@@ -1,0 +1,32 @@
+name: README badges
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+  # A push that changes the badges or the version is corrected at once. The bot's own
+  # commit does not start this workflow again.
+  push:
+    branches: [main]
+    paths: [README.md, package.json, scripts/update-badges.js]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: github.repository == 'diorhc/TGP'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: node scripts/update-badges.js
+      - name: Commit when the number changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "update badges" README.md
+          git push

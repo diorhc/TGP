@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const PACKAGE_FILE = path.join(ROOT, "package.json");
@@ -57,6 +57,11 @@ function main() {
   const metadataVersion = readMetadataVersion();
   const bundleVersion = includeBundleCheck ? readBundleVersion() : null;
 
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, "package-lock.json"), "utf8"));
+  if (lock.version !== packageVersion || lock.packages?.[""]?.version !== packageVersion) {
+    console.error("Package lock version mismatch");
+    errors++;
+  }
   if (packageVersion !== metadataVersion) {
     console.error(
       `✗ Version mismatch: package.json=${packageVersion}, userscript.js=${metadataVersion}`,

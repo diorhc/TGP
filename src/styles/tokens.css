@@ -1,0 +1,169 @@
+[data-tel-shell] {
+  --tel-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017 19%,
+    1.041 21.3%,
+    1.044 23.7%,
+    1.015 31.3%,
+    0.998 38.4%,
+    0.999 57%,
+    1
+  );
+  --tel-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
+  --tel-accent: #a78bfa;
+  --tel-bezel: 5px;
+  --tel-fillet: 26px;
+  --tel-notch-fillet: 20px;
+  --tel-wing-overlap: 0.5px;
+  --tel-radius: 28px;
+  --tel-shell-blur: none;
+  --tel-surface-shadow: none;
+  --tel-acrylic-noise: none;
+  --tel-bezel-bg: var(--tel-shell-bg);
+  --tel-seg-track: var(--tel-shell-bg);
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-tel-shell][data-tel-style="island"] {
+  --tel-bezel: 0px;
+  --tel-fillet: 0px;
+  --tel-notch-fillet: 0px;
+  --tel-radius: 24px;
+}
+
+[data-tel-shell][data-tel-theme="dark"] {
+  color-scheme: dark;
+
+  --tel-shell-bg: #15141c;
+  --tel-surface: #201f2b;
+  --tel-surface-high: #2c2a3a;
+  --tel-pill-track: #3e3b52;
+  --tel-pill-fill: #c4b5fd;
+  --tel-pill-on-fill: #171522;
+  --tel-border: rgba(255, 255, 255, 0.1);
+  --tel-border-strong: rgba(255, 255, 255, 0.2);
+  --tel-text: #f3f4fa;
+  --tel-muted: rgba(226, 230, 245, 0.68);
+  --tel-accent-soft: rgba(167, 139, 250, 0.2);
+  --tel-highlight: rgba(255, 255, 255, 0.07);
+  --tel-surface-hover: rgba(255, 255, 255, 0.045);
+  --tel-on-accent: #14121d;
+  --tel-backdrop: rgba(6, 7, 11, 0.45);
+  --tel-shadow: drop-shadow(-8px 0 22px rgba(0, 0, 0, 0.56));
+  --tel-notch-shadow: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.52));
+  --tel-danger: #f87171;
+  --tel-success: #34d399;
+  --tel-warning: #fbbf24;
+  --tel-info: #38bdf8;
+  --tel-scroll-thumb: rgba(255, 255, 255, 0.24);
+}
+
+[data-tel-shell][data-tel-theme="light"] {
+  color-scheme: light;
+
+  --tel-shell-bg: #e1e7f3;
+  --tel-surface: #eff3fa;
+  --tel-surface-high: #d4deec;
+  --tel-pill-track: #c8d2e3;
+  --tel-pill-fill: #3390ec;
+  --tel-pill-on-fill: #fff;
+  --tel-border: rgba(15, 23, 42, 0.1);
+  --tel-border-strong: rgba(15, 23, 42, 0.18);
+  --tel-text: #151923;
+  --tel-muted: rgba(24, 32, 48, 0.68);
+  --tel-accent-soft: rgba(51, 144, 236, 0.16);
+  --tel-highlight: rgba(255, 255, 255, 0.72);
+  --tel-surface-hover: rgba(15, 23, 42, 0.045);
+  --tel-on-accent: #fff;
+  --tel-backdrop: rgba(15, 23, 42, 0.2);
+  --tel-shadow: drop-shadow(-8px 0 20px rgba(15, 23, 42, 0.16));
+  --tel-notch-shadow: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.14));
+  --tel-danger: #dc2626;
+  --tel-success: #059669;
+  --tel-warning: #d97706;
+  --tel-info: #0284c7;
+  --tel-scroll-thumb: rgba(15, 23, 42, 0.26);
+}
+
+@supports (color: color-mix(in srgb, #000, #fff)) {
+  [data-tel-shell][data-tel-theme="dark"] {
+    --tel-shell-bg: color-mix(in srgb, #14131a 93%, var(--tel-accent));
+    --tel-surface: color-mix(in srgb, #1f1e29 88%, var(--tel-accent));
+    --tel-surface-high: color-mix(in srgb, #2b2938 82%, var(--tel-accent));
+    --tel-pill-track: color-mix(in srgb, #3b384d 72%, var(--tel-accent));
+    --tel-pill-fill: color-mix(in srgb, var(--tel-accent) 76%, #fff);
+    --tel-accent-soft: color-mix(in srgb, var(--tel-accent) 20%, transparent);
+  }
+
+  [data-tel-shell][data-tel-theme="light"] {
+    --tel-shell-bg: color-mix(in srgb, #dfe5f1 90%, var(--tel-accent));
+    --tel-surface: color-mix(in srgb, #eef2f9 92%, var(--tel-accent));
+    --tel-surface-high: color-mix(in srgb, #d3dceb 86%, var(--tel-accent));
+    --tel-pill-track: color-mix(in srgb, #c8d2e3 80%, var(--tel-accent));
+    --tel-pill-fill: color-mix(in srgb, var(--tel-accent) 88%, #101018);
+    --tel-accent-soft: color-mix(in srgb, var(--tel-accent) 16%, transparent);
+  }
+}
+
+[data-tel-shell][dir="rtl"][data-tel-theme="dark"] {
+  --tel-shadow: drop-shadow(8px 0 22px rgba(0, 0, 0, 0.56));
+}
+
+[data-tel-shell][dir="rtl"][data-tel-theme="light"] {
+  --tel-shadow: drop-shadow(8px 0 20px rgba(15, 23, 42, 0.16));
+}
+
+[data-tel-shell][data-tel-style="island"][data-tel-theme="dark"] {
+  --tel-shadow: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.56));
+  --tel-notch-shadow: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+}
+
+[data-tel-shell][data-tel-style="island"][data-tel-theme="light"] {
+  --tel-shadow: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.18));
+  --tel-notch-shadow: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
+}
+
+/* Two translucent layers would double up into a line. */
+[data-tel-shell][data-tel-surface="acrylic"] {
+  --tel-wing-overlap: 0px;
+}
+
+[data-tel-shell][data-tel-surface="acrylic"][data-tel-theme="dark"] {
+  --tel-shell-bg: rgba(22, 22, 27, 0.74);
+  --tel-surface: rgba(34, 34, 42, 0.54);
+  --tel-surface-high: rgba(48, 48, 58, 0.66);
+  --tel-bezel-bg: #0e0e13;
+  --tel-seg-track: rgba(0, 0, 0, 0.3);
+  --tel-border: rgba(255, 255, 255, 0.12);
+  --tel-border-strong: rgba(255, 255, 255, 0.22);
+  --tel-highlight: rgba(255, 255, 255, 0.1);
+  --tel-backdrop: rgba(6, 7, 12, 0.34);
+  --tel-shadow: none;
+  --tel-notch-shadow: none;
+  --tel-shell-blur: blur(36px) saturate(180%) brightness(1.04);
+  --tel-surface-shadow: 0 18px 44px rgba(0, 0, 0, 0.54);
+  --tel-acrylic-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+[data-tel-shell][data-tel-surface="acrylic"][data-tel-theme="light"] {
+  --tel-shell-bg: rgba(248, 249, 253, 0.78);
+  --tel-surface: rgba(255, 255, 255, 0.58);
+  --tel-surface-high: rgba(226, 234, 246, 0.72);
+  --tel-bezel-bg: #e6ebf4;
+  --tel-seg-track: rgba(15, 23, 42, 0.07);
+  --tel-border: rgba(15, 23, 42, 0.11);
+  --tel-border-strong: rgba(255, 255, 255, 0.8);
+  --tel-highlight: rgba(255, 255, 255, 0.88);
+  --tel-backdrop: rgba(15, 23, 42, 0.14);
+  --tel-shadow: none;
+  --tel-notch-shadow: none;
+  --tel-shell-blur: blur(36px) saturate(185%) brightness(1.03);
+  --tel-surface-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
+  --tel-acrylic-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.024'/%3E%3C/svg%3E");
+}

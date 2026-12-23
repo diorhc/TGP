@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const LOCALES_DIR = path.join(ROOT, "locales");
@@ -109,6 +109,13 @@ function main() {
       errors += 1;
     }
 
+    const placeholders = (value) => (String(value).match(/\{\w+\}/g) || []).sort().join();
+    for (const key of baseKeys) {
+      if (!String(dict[key] ?? "").trim() || placeholders(base[key]) !== placeholders(dict[key])) {
+        console.error(`locales/${code}.json: empty or inconsistent placeholders in ${key}`);
+        errors++;
+      }
+    }
     const unknownKeys = Object.keys(dict).filter((key) => !baseKeys.includes(key));
     if (unknownKeys.length > 0) {
       console.error(`locales/${code}.json has unknown keys: ${unknownKeys.join(", ")}`);
