@@ -1,7 +1,7 @@
 https://github.com/user-attachments/assets/8e9cafae-8e3a-4c88-a308-565657b1b8e4
 
 <p align="center">
-  <a href="https://greasyfork.org/scripts/537433-telegram"><img alt="Downloads" src="https://img.shields.io/badge/downloads-1%2C099-3390ec?logo=tampermonkey&logoColor=white&style=for-the-badge&labelColor=17212b" /></a>
+  <a href="https://greasyfork.org/scripts/537433-telegram"><img alt="Downloads" src="https://img.shields.io/badge/downloads-1%2C103-3390ec?logo=tampermonkey&logoColor=white&style=for-the-badge&labelColor=17212b" /></a>
   <a href="https://greasyfork.org/scripts/537433-telegram"><img alt="Version" src="https://img.shields.io/badge/version-3.0.0-3390ec?logo=telegram&logoColor=white&style=for-the-badge&labelColor=17212b" /></a>
   <a href="https://github.com/diorhc/TGP/releases/latest/download/telegram.user.js"><img alt="Install" src="https://img.shields.io/badge/release-install-2ea44f?logo=github&logoColor=white&style=for-the-badge&labelColor=17212b" /></a>
 </p>
